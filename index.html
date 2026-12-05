@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Alive Study</title>
+
+<style>
+
+body{font-family:system-ui;background:#f2f5ff;color:#202747;margin:0;padding:20px}
+
+main{max-width:600px;margin:auto}
+
+header,.panel{background:white;border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #ccd2e8}
+
+h1{color:#5268d8;margin:0}
+
+button{border:0;border-radius:12px;padding:13px;margin:5px;background:#596fe0;color:white;font-size:16px}
+
+.subject{background:#e9edff;color:#3446a0}
+
+#question{font-size:20px;font-weight:bold;margin:20px 0}
+
+input{padding:12px;border:1px solid #aaa;border-radius:10px;font-size:17px;width:85%}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<h1>✨ Alive Study</h1>
+
+<p>勉強して、成長しよう！</p>
+
+<b>Lv.<span id="level">1</span>　⭐ <span id="xp">0</span> XP</b>
+
+<p>今日の学習：<span id="count">0</span> 問</p>
+
+</header>
+
+<section class="panel">
+
+<h2>📚 教科を選ぼう</h2>
+
+<div id="subjects"></div>
+
+</section>
+
+<section class="panel">
+
+<h2 id="heading">今日のクイズ</h2>
+
+<div id="question">教科を選ぶと問題が始まるよ！</div>
+
+<div id="choices"></div>
+
+<p id="result"></p>
+
+<button onclick="next()">次の問題へ ➜</button>
+
+</section>
+
+<section class="panel">
+
+<h2>🏆 学習記録</h2>
+
+<p>正解数：<span id="correct">0</span></p>
+
+<p>挑戦数：<span id="total">0</span></p>
+
+<h3>📜 歴史人物コレクション</h3>
+
+<p id="collection">まだ人物はいないよ。勉強して集めよう！</p>
+
+</section>
+
+</main>
+
+<script>
+
+const data={
+
+"国語":[["「走る」の品詞は？",["動詞","形容詞","名詞"],0],["反対の意味の言葉を何という？",["類義語","対義語","同音異義語"],1]],
+
+"数学":[["3x=12 のとき x は？",["3","4","6"],1],["三角形の内角の和は？",["90°","180°","360°"],1]],
+
+"英語":[["「私は学生です」を英語にすると？",["I am a student.","I is a student.","I are a student."],0],["過去形の play は？",["plays","played","playing"],1]],
+
+"理科":[["植物が光を使って養分を作る働きは？",["呼吸","光合成","蒸散"],1],["水の化学式は？",["CO2","O2","H2O"],2]],
+
+"社会":[["日本の初代内閣総理大臣は？",["伊藤博文","大隈重信","板垣退助"],0],["鎌倉幕府を開いた人物は？",["徳川家康","源頼朝","足利尊氏"],1]]
+
+};
+
+let subject="国語",index=0,xp=0,count=0,correct=0,total=0,answered=false;
+
+const people=["聖徳太子","源頼朝","織田信長","豊臣秀吉","徳川家康"];
+
+let collection=[];
+
+const subjects=document.getElementById("subjects");
+
+Object.keys(data).forEach(s=>{
+
+let b=document.createElement("button");b.className="subject";b.textContent=s;
+
+b.onclick=()=>{subject=s;index=0;show()};subjects.appendChild(b);
+
+});
+
+function show(){
+
+answered=false;
+
+document.getElementById("heading").textContent=subject+"クイズ";
+
+let q=data[subject][index%data[subject].length];
+
+document.getElementById("question").textContent=q[0];
+
+document.getElementById("result").textContent="";
+
+let c=document.getElementById("choices");c.innerHTML="";
+
+q[1].forEach((v,i)=>{
+
+let b=document.createElement("button");b.textContent=v;
+
+b.onclick=()=>answer(i);c.appendChild(b);
+
+});
+
+}
+
+function answer(i){
+
+if(answered)return;answered=true;
+
+let q=data[subject][index%data[subject].length];
+
+total++;count++;
+
+if(i===q[2]){
+
+correct++;xp+=10;
+
+document.getElementById("result").textContent="🎉 正解！ +10 XP";
+
+if(correct%3===0&&collection.length<people.length){
+
+collection.push(people[collection.length]);
+
+}
+
+}else{
+
+document.getElementById("result").textContent="おしい！正解は「"+q[1][q[2]]+"」";
+
+}
+
+document.getElementById("xp").textContent=xp;
+
+document.getElementById("level").textContent=Math.floor(xp/50)+1;
+
+document.getElementById("count").textContent=count;
+
+document.getElementById("correct").textContent=correct;
+
+document.getElementById("total").textContent=total;
+
+document.getElementById("collection").textContent=collection.join("・")||"あと少し勉強して集めよう！";
+
+}
+
+function next(){index++;show()}
+
+show();
+
+</script>
+
+</body>
+
+</html>
